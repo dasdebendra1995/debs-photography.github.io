@@ -1,0 +1,17 @@
+{
+  "updated_at": null,
+  "reporting_period": "Waiting for first successful API sync",
+  "metrics": {
+    "instagram": null,
+    "instagram_reach": null,
+    "instagram_views": null,
+    "facebook": null,
+    "facebook_reach": null,
+    "youtube": null,
+    "youtube_views": null,
+    "youtube_monthly_views": null
+  },
+  "notes": [
+    "No account credentials are included in this starter package."
+  ]
+}
