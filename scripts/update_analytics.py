@@ -17,12 +17,10 @@ YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY")
 def api_get(endpoint, params=None):
     params = dict(params or {})
     params["access_token"] = ACCESS_TOKEN
-
     url = f"{BASE_URL}/{endpoint}?{urlencode(params)}"
-    request = Request(url)
 
     try:
-        with urlopen(request, timeout=30) as response:
+        with urlopen(Request(url), timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
     except HTTPError as error:
         message = error.read().decode("utf-8", errors="replace")
@@ -34,16 +32,13 @@ def api_get(endpoint, params=None):
 def youtube_get(endpoint, params=None):
     params = dict(params or {})
     params["key"] = YOUTUBE_API_KEY
-
     url = (
         "https://www.googleapis.com/youtube/v3/"
         f"{endpoint}?{urlencode(params)}"
     )
 
-    request = Request(url)
-
     try:
-        with urlopen(request, timeout=30) as response:
+        with urlopen(Request(url), timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
     except HTTPError as error:
         message = error.read().decode("utf-8", errors="replace")
@@ -60,12 +55,10 @@ def get_total_value(response, metric_name):
                 return total.get("value")
 
             raise RuntimeError(
-                f"Meta did not return an aggregated value for {metric_name}."
+                f"No aggregated value returned for {metric_name}"
             )
 
-    raise RuntimeError(
-        f"Meta did not return the requested metric: {metric_name}"
-    )
+    raise RuntimeError(f"Metric not returned: {metric_name}")
 
 
 def main():
@@ -75,15 +68,13 @@ def main():
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY GitHub secret is missing.")
 
-    # Last 30 days (UTC)
+    # Last 30 calendar days, including today (UTC)
     today = datetime.now(timezone.utc).date()
     start_date = today - timedelta(days=29)
 
     since = int(
         datetime.combine(
-            start_date,
-            datetime.min.time(),
-            tzinfo=timezone.utc
+            start_date, datetime.min.time(), tzinfo=timezone.utc
         ).timestamp()
     )
 
@@ -95,7 +86,7 @@ def main():
         ).timestamp()
     )
 
-    # Instagram account details and profile picture
+    # Instagram account
     account = api_get(
         INSTAGRAM_USER_ID,
         {
@@ -105,7 +96,7 @@ def main():
         }
     )
 
-    # Last 30 days: Reach and interactions for engagement calculation
+    # Last 30 days: reach and interactions
     insights = api_get(
         f"{INSTAGRAM_USER_ID}/insights",
         {
@@ -121,8 +112,7 @@ def main():
     interactions = get_total_value(insights, "total_interactions")
 
     engagement = None
-
-    if reach is not None and reach > 0 and interactions is not None:
+    if reach and interactions is not None:
         engagement = round((interactions / reach) * 100, 2)
 
     instagram_data = {
@@ -164,11 +154,8 @@ def main():
     )
 
     youtube_items = youtube_response.get("items", [])
-
     if not youtube_items:
-        raise RuntimeError(
-            "YouTube channel not found. Check the channel handle."
-        )
+        raise RuntimeError("YouTube channel not found.")
 
     channel = youtube_items[0]
     statistics = channel.get("statistics", {})
@@ -195,10 +182,7 @@ def main():
     with open("data/analytics.json", "w") as file:
         json.dump(data, file, indent=4)
 
-    print(
-        "Instagram 30-day, Facebook and YouTube analytics "
-        "updated successfully."
-    )
+    print("30-day Instagram, Facebook and YouTube analytics updated.")
 
 
 if __name__ == "__main__":
