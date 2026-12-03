@@ -28,7 +28,6 @@ font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;
 }
 
 a{color:inherit}
-
 .wrap{max-width:1080px;margin:auto;padding:0 24px}
 
 nav{
@@ -247,7 +246,7 @@ cursor:pointer;
 .service h3{margin:0 0 8px;font-size:17px}
 .service p{margin:0;color:#52645a;font-size:14px}
 
-/* Facebook Profile Card */
+/* Facebook Profile */
 
 .social-profile{
 display:flex;
@@ -270,18 +269,9 @@ border:3px solid var(--sage);
 background:var(--sage);
 }
 
-.social-info{
-flex:1;
-min-width:0;
-}
-
+.social-info{flex:1;min-width:0}
 .social-info h3{margin:0;color:var(--green)}
-
-.social-info p{
-margin:3px 0;
-color:var(--muted);
-font-size:13px;
-}
+.social-info p{margin:3px 0;color:var(--muted);font-size:13px}
 
 .social-info a{
 color:var(--green);
@@ -306,10 +296,84 @@ font-size:27px;
 line-height:1.2;
 }
 
-.follower-count span{
-color:var(--muted);
-font-size:12px;
+.follower-count span{color:var(--muted);font-size:12px}
+
+/* YouTube Channel */
+
+.youtube-card{
+background:white;
+border:1px solid #e0e7df;
+border-radius:18px;
+padding:22px;
+margin-top:20px;
 }
+
+.youtube-header{
+display:flex;
+align-items:center;
+gap:14px;
+margin-bottom:18px;
+}
+
+.youtube-icon{
+width:52px;
+height:52px;
+border-radius:15px;
+background:#fff0ed;
+color:#e62117;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+flex-shrink:0;
+}
+
+.youtube-header h3{
+margin:0;
+color:var(--green);
+}
+
+.youtube-header p{
+margin:2px 0 0;
+font-size:13px;
+color:var(--muted);
+}
+
+.youtube-stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+
+.youtube-stat{
+background:var(--sage);
+border-radius:13px;
+padding:17px 12px;
+text-align:center;
+}
+
+.youtube-stat strong{
+display:block;
+font-size:25px;
+line-height:1.3;
+color:var(--green);
+}
+
+.youtube-stat span{
+font-size:12px;
+color:var(--muted);
+}
+
+.youtube-link{
+display:inline-block;
+margin-top:17px;
+color:var(--green);
+font-weight:750;
+font-size:14px;
+text-decoration:none;
+}
+
+.youtube-link:hover{text-decoration:underline}
 
 .social-heading{font-size:22px;margin:30px 0 10px}
 
@@ -348,6 +412,11 @@ border-top:1px solid #e0e7df;
 .follower-count strong{font-size:21px}
 .social-info h3{font-size:15px}
 .social-info p,.social-info a{font-size:11px}
+.youtube-card{padding:15px}
+.youtube-stats{gap:7px}
+.youtube-stat{padding:13px 5px}
+.youtube-stat strong{font-size:20px}
+.youtube-stat span{font-size:10px}
 }
 </style>
 </head>
@@ -381,7 +450,7 @@ border-top:1px solid #e0e7df;
 I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. I combine cinematic visuals with useful travel information, helping audiences discover places and plan memorable journeys — from nearby weekend escapes to cultural and heritage destinations across India.
 </p>
 
-<h2 style="font-size:25px;margin-top:32px">Audience & monthly performance</h2>
+<h2 style="font-size:25px;margin-top:32px">Instagram Audience & Performance</h2>
 
 <div class="stats" id="stats">
 <div class="stat"><strong>Loading...</strong><span>Instagram Followers</span></div>
@@ -391,10 +460,9 @@ I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. 
 
 <div class="note" id="updated">Loading analytics...</div>
 
-<h2 class="social-heading">Find me on Facebook</h2>
+<h2 class="social-heading">Facebook Profile</h2>
 
 <div class="social-profile" id="facebookProfile">
-
 <img
 id="facebookPicture"
 src="assets/photos/facebook-profile.jpg"
@@ -417,6 +485,42 @@ rel="noopener"
 <strong id="facebookFollowers">7,706</strong>
 <span>Followers</span>
 </div>
+</div>
+
+<h2 class="social-heading">YouTube Channel Analytics</h2>
+
+<div class="youtube-card">
+
+<div class="youtube-header">
+<div class="youtube-icon">▶</div>
+<div>
+<h3 id="youtubeName">Debs Photography</h3>
+<p id="youtubeHandle">@debs_photography</p>
+</div>
+</div>
+
+<div class="youtube-stats" id="youtubeStats">
+<div class="youtube-stat">
+<strong>—</strong>
+<span>Subscribers</span>
+</div>
+<div class="youtube-stat">
+<strong>—</strong>
+<span>Total Views</span>
+</div>
+<div class="youtube-stat">
+<strong>—</strong>
+<span>Total Videos</span>
+</div>
+</div>
+
+<a
+class="youtube-link"
+id="youtubeLink"
+href="https://youtube.com/@debs_photography"
+target="_blank"
+rel="noopener"
+>Visit YouTube Channel ↗</a>
 
 </div>
 
@@ -463,7 +567,7 @@ rel="noopener"
 A collection of moments captured across journeys, mountains, waterfalls, Bengal’s festivals and cultural traditions. Select a category to explore, or tap any photograph to view it larger.
 </p>
 
-<div class="gallery-tools" role="group" aria-label="Filter photographs">
+<div class="gallery-tools">
 <button class="filter-btn active" data-filter="all">All photographs</button>
 <button class="filter-btn" data-filter="travel">Travel & Nature</button>
 <button class="filter-btn" data-filter="festival">Festivals</button>
@@ -666,6 +770,14 @@ return `
 </div>`;
 }
 
+function renderYoutubeMetric(label,value){
+return `
+<div class="youtube-stat">
+<strong>${value}</strong>
+<span>${label}</span>
+</div>`;
+}
+
 /* Load analytics */
 
 (async()=>{
@@ -680,10 +792,12 @@ throw new Error("Analytics data not found");
 }
 
 const data = await response.json();
+
 const ig = data.instagram || {};
 const fb = data.facebook || {};
+const yt = data.youtube || {};
 
-/* Instagram metrics only */
+/* Instagram metrics */
 
 const items = [
 ["Instagram Followers",fmt(ig.followers)],
@@ -697,7 +811,7 @@ const items = [
 document.getElementById("stats").innerHTML =
 items.map(([label,value])=>renderMetric(label,value)).join("");
 
-/* Facebook followers on right side */
+/* Facebook followers */
 
 const followerCount =
 fb.followers !== null && fb.followers !== undefined
@@ -714,14 +828,35 @@ document.getElementById("facebookName").textContent=fb.name;
 document.getElementById("contactFacebookLink").textContent=fb.name;
 }
 
-if(fb.picture_url){
-document.getElementById("facebookPicture").src=fb.picture_url;
-}
-
 if(fb.profile_url){
 document.getElementById("facebookLink").href=fb.profile_url;
 document.getElementById("contactFacebookLink").href=fb.profile_url;
 }
+
+/* YouTube analytics */
+
+if(yt.channel_name){
+document.getElementById("youtubeName").textContent=yt.channel_name;
+}
+
+if(yt.handle){
+document.getElementById("youtubeHandle").textContent=yt.handle;
+}
+
+const youtubeItems = [
+["Subscribers",fmt(yt.subscribers)],
+["Total Views",fmt(yt.total_views)],
+["Total Videos",fmt(yt.videos)]
+];
+
+document.getElementById("youtubeStats").innerHTML =
+youtubeItems.map(([label,value])=>renderYoutubeMetric(label,value)).join("");
+
+if(yt.channel_url){
+document.getElementById("youtubeLink").href=yt.channel_url;
+}
+
+/* Last updated */
 
 document.getElementById("updated").textContent =
 data.updated_at
@@ -735,7 +870,7 @@ timeZone:"Asia/Kolkata"
 }catch(error){
 
 document.getElementById("updated").textContent =
-"Instagram analytics could not be loaded. Facebook follower count is shown using the saved value.";
+"Analytics could not be loaded. Please check data/analytics.json.";
 
 console.error(error);
 
