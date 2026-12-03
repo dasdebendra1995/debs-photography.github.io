@@ -93,18 +93,64 @@ footer{padding:20px 0 34px;color:var(--muted);font-size:13px;border-top:1px soli
 <footer>© Debendra Das · Travel Creator & Visual Storyteller · West Bengal, India<br>Audience figures are refreshed automatically when platform API access is configured.</footer>
 </div>
 <script>
+
 (async()=>{
- const labels=[["instagram","Instagram followers"],["instagram_reach","Instagram daily reach total*"],["instagram_views","Instagram monthly views"],["facebook","Facebook followers"],["facebook_reach","Facebook 28-day media views"],["youtube","YouTube subscribers"],["youtube_views","YouTube channel views"],["youtube_monthly_views","YouTube monthly views"]];
- const fmt=v=>v===null||v===undefined?"—":Number(v).toLocaleString("en-IN");
- try{
-  const r=await fetch("./data/analytics.json",{cache:"no-store"});
-  if(!r.ok) throw new Error("Analytics data not published yet");
-  const d=await r.json();
-  const items=labels.map(([k,l])=>({label:l,value:d.metrics?.[k]}));
-  document.getElementById("stats").innerHTML=items.map(x=>`<div class="stat"><strong>${fmt(x.value)}</strong><span>${x.label}</span></div>`).join("");
-  document.getElementById("updated").textContent=d.updated_at?`Last updated: ${new Date(d.updated_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"})} · Reporting period: ${d.reporting_period||"latest available"}`:"Analytics data loaded.";
- }catch(e){document.getElementById("updated").textContent="Analytics setup pending. Follow the README to connect your accounts and enable monthly updates.";}
+  const fmt = v =>
+    v === null || v === undefined
+      ? "—"
+      : Number(v).toLocaleString("en-IN");
+
+  try {
+    const response = await fetch("./data/analytics.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Analytics data not found");
+    }
+
+    const data = await response.json();
+    const ig = data.instagram || {};
+
+    const items = [
+      ["Instagram Followers", ig.followers],
+      ["Instagram Reach", ig.reach],
+      ["Profile Views", ig.profile_views],
+      ["Total Interactions", ig.interactions],
+      ["Engagement Rate", ig.engagement === null ||
+        ig.engagement === undefined
+        ? null : ig.engagement + "%"]
+    ];
+
+    document.getElementById("stats").innerHTML =
+      items.map(([label, value]) => `
+        <div class="stat">
+          <strong>${value === null || value === undefined
+            ? "—"
+            : typeof value === "string" && value.endsWith("%")
+              ? value
+              : fmt(value)}</strong>
+          <span>${label}</span>
+        </div>
+      `).join("");
+
+    document.getElementById("updated").textContent =
+      data.updated_at
+        ? "Last updated: " +
+          new Date(data.updated_at).toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "Asia/Kolkata"
+          })
+        : "Analytics data loaded.";
+
+  } catch (error) {
+    document.getElementById("updated").textContent =
+      "Unable to load analytics. Please try again later.";
+    console.error(error);
+  }
 })();
+
 
 const filterButtons=document.querySelectorAll('.filter-btn');
 const photoCards=document.querySelectorAll('.photo-card');
