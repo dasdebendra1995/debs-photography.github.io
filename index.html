@@ -113,9 +113,9 @@ margin:8px 0 18px;
 
 .stats{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(2,1fr);
 gap:12px;
-margin-top:28px;
+margin-top:20px;
 }
 
 .stat,.card{
@@ -246,7 +246,7 @@ cursor:pointer;
 .service h3{margin:0 0 8px;font-size:17px}
 .service p{margin:0;color:#52645a;font-size:14px}
 
-/* Facebook Profile */
+/* Social Profiles */
 
 .social-profile{
 display:flex;
@@ -298,6 +298,20 @@ line-height:1.2;
 
 .follower-count span{color:var(--muted);font-size:12px}
 
+/* Instagram Analytics */
+
+.analytics-heading{
+font-size:19px;
+color:var(--green);
+margin:24px 0 0;
+}
+
+.analytics-period{
+font-size:12px;
+color:var(--muted);
+margin:4px 0 0;
+}
+
 /* YouTube Channel */
 
 .youtube-card{
@@ -341,7 +355,7 @@ color:var(--muted);
 
 .youtube-stats{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(2,1fr);
 gap:12px;
 }
 
@@ -450,12 +464,44 @@ border-top:1px solid #e0e7df;
 I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. I combine cinematic visuals with useful travel information, helping audiences discover places and plan memorable journeys — from nearby weekend escapes to cultural and heritage destinations across India.
 </p>
 
-<h2 style="font-size:25px;margin-top:32px">Instagram Audience & Performance</h2>
+<h2 style="font-size:25px;margin-top:32px">Instagram Profile & Analytics</h2>
+
+<div class="social-profile" id="instagramProfile">
+<img
+id="instagramPicture"
+src=""
+alt="Instagram profile picture"
+loading="lazy"
+>
+
+<div class="social-info">
+<h3 id="instagramName">@_debs_photography</h3>
+<p>Instagram · Creator Account</p>
+<a
+href="https://www.instagram.com/_debs_photography/"
+target="_blank"
+rel="noopener"
+>View Instagram Profile ↗</a>
+</div>
+
+<div class="follower-count">
+<strong id="instagramFollowers">—</strong>
+<span>Followers</span>
+</div>
+</div>
+
+<h3 class="analytics-heading">Instagram Performance</h3>
+<p class="analytics-period" id="instagramPeriod">Last 30 days</p>
 
 <div class="stats" id="stats">
-<div class="stat"><strong>Loading...</strong><span>Instagram Followers</span></div>
-<div class="stat"><strong>Loading...</strong><span>Instagram Reach</span></div>
-<div class="stat"><strong>Loading...</strong><span>Instagram Profile Views</span></div>
+<div class="stat">
+<strong id="instagramReach">—</strong>
+<span>Reach · Last 30 Days</span>
+</div>
+<div class="stat">
+<strong id="instagramEngagement">—</strong>
+<span>Engagement Rate</span>
+</div>
 </div>
 
 <div class="note" id="updated">Loading analytics...</div>
@@ -507,10 +553,6 @@ rel="noopener"
 <div class="youtube-stat">
 <strong>—</strong>
 <span>Total Views</span>
-</div>
-<div class="youtube-stat">
-<strong>—</strong>
-<span>Total Videos</span>
 </div>
 </div>
 
@@ -751,179 +793,182 @@ I’d love to explore a collaboration with tourism teams, hotels, resorts, trave
 <footer>
 © Debendra Das · Travel Creator & Visual Storyteller · West Bengal, India
 <br>
-Audience figures are refreshed automatically when platform API access is configured.
+Audience figures are refreshed automatically when analytics are updated.
 </footer>
 
 </div>
 
 <script>
-const fmt = value =>
-value === null || value === undefined
-? "—"
-: Number(value).toLocaleString("en-IN");
+const formatNumber = value => {
+    if (value === null || value === undefined || value === "") return "—";
+    return Number(value).toLocaleString("en-IN");
+};
 
-function renderMetric(label,value){
-return `
-<div class="stat">
-<strong>${value}</strong>
-<span>${label}</span>
-</div>`;
+const formatPercent = value => {
+    if (value === null || value === undefined || value === "") return "—";
+    return Number(value).toFixed(2) + "%";
+};
+
+async function loadAnalytics() {
+    try {
+        const response = await fetch("data/analytics.json? t=" + Date.now());
+        if (!response.ok) {
+            throw new Error("Could not load analytics.json");
+        }
+
+        const data = await response.json();
+
+        // Instagram
+        const instagram = data.instagram || {};
+
+        document.getElementById("instagramName").textContent =
+            instagram.username ? "@" + instagram.username : "@_debs_photography";
+
+        document.getElementById("instagramFollowers").textContent =
+            formatNumber(instagram.followers);
+
+        document.getElementById("instagramReach").textContent =
+            formatNumber(instagram.reach);
+
+        document.getElementById("instagramEngagement").textContent =
+            formatPercent(instagram.engagement);
+
+        if (instagram.profile_picture_url) {
+            document.getElementById("instagramPicture").src =
+                instagram.profile_picture_url;
+        }
+
+        if (instagram.analytics_period) {
+            document.getElementById("instagramPeriod").textContent =
+                instagram.analytics_period +
+                (instagram.analytics_start && instagram.analytics_end
+                    ? " · " + instagram.analytics_start + " to " + instagram.analytics_end
+                    : "");
+        }
+
+        // Facebook
+        const facebook = data.facebook || {};
+
+        if (facebook.name) {
+            document.getElementById("facebookName").textContent = facebook.name;
+        }
+
+        if (facebook.followers !== undefined && facebook.followers !== null) {
+            document.getElementById("facebookFollowers").textContent =
+                formatNumber(facebook.followers);
+        }
+
+        if (facebook.picture_url) {
+            document.getElementById("facebookPicture").src =
+                "assets/photos/facebook-profile.jpg";
+        }
+
+        if (facebook.profile_url) {
+            document.getElementById("facebookLink").href = facebook.profile_url;
+            document.getElementById("contactFacebookLink").href =
+                facebook.profile_url;
+        }
+
+        // YouTube
+        const youtube = data.youtube || {};
+
+        if (youtube.channel_name) {
+            document.getElementById("youtubeName").textContent =
+                youtube.channel_name;
+        }
+
+        if (youtube.handle) {
+            document.getElementById("youtubeHandle").textContent =
+                youtube.handle;
+        }
+
+        document.getElementById("youtubeStats").innerHTML = `
+            <div class="youtube-stat">
+                <strong>${formatNumber(youtube.subscribers)}</strong>
+                <span>Subscribers</span>
+            </div>
+            <div class="youtube-stat">
+                <strong>${formatNumber(youtube.total_views)}</strong>
+                <span>Total Views</span>
+            </div>
+        `;
+
+        if (youtube.channel_url) {
+            document.getElementById("youtubeLink").href = youtube.channel_url;
+        }
+
+        // Updated time
+        if (data.updated_at) {
+            const updatedDate = new Date(data.updated_at);
+            document.getElementById("updated").textContent =
+                "Last updated: " +
+                updatedDate.toLocaleString("en-IN", {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+        } else {
+            document.getElementById("updated").textContent =
+                "Analytics data loaded.";
+        }
+
+    } catch (error) {
+        console.error("Analytics loading error:", error);
+        document.getElementById("updated").textContent =
+            "Analytics could not be loaded. Please check data/analytics.json.";
+    }
 }
 
-function renderYoutubeMetric(label,value){
-return `
-<div class="youtube-stat">
-<strong>${value}</strong>
-<span>${label}</span>
-</div>`;
-}
+// Gallery category filters
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn =>
+            btn.classList.remove("active")
+        );
 
-/* Load analytics */
+        button.classList.add("active");
 
-(async()=>{
-try{
+        const filter = button.dataset.filter;
 
-const response = await fetch("./data/analytics.json",{
-cache:"no-store"
+        document.querySelectorAll(".photo-card").forEach(photo => {
+            photo.style.display =
+                filter === "all" || photo.dataset.category === filter
+                    ? "inline-block"
+                    : "none";
+        });
+    });
 });
 
-if(!response.ok){
-throw new Error("Analytics data not found");
-}
+// Gallery lightbox
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
 
-const data = await response.json();
-
-const ig = data.instagram || {};
-const fb = data.facebook || {};
-const yt = data.youtube || {};
-
-/* Instagram metrics */
-
-const items = [
-["Instagram Followers",fmt(ig.followers)],
-["Instagram Reach",fmt(ig.reach)],
-["Instagram Profile Views",fmt(ig.profile_views)],
-["Instagram Interactions",fmt(ig.interactions)],
-["Instagram Engagement",ig.engagement == null ? "—" : ig.engagement + "%"],
-["Instagram Posts",fmt(ig.media_count)]
-];
-
-document.getElementById("stats").innerHTML =
-items.map(([label,value])=>renderMetric(label,value)).join("");
-
-/* Facebook followers */
-
-const followerCount =
-fb.followers !== null && fb.followers !== undefined
-? fmt(fb.followers)
-: "7,706";
-
-document.getElementById("facebookFollowers").textContent =
-followerCount;
-
-/* Facebook profile details */
-
-if(fb.name){
-document.getElementById("facebookName").textContent=fb.name;
-document.getElementById("contactFacebookLink").textContent=fb.name;
-}
-
-if(fb.profile_url){
-document.getElementById("facebookLink").href=fb.profile_url;
-document.getElementById("contactFacebookLink").href=fb.profile_url;
-}
-
-/* YouTube analytics */
-
-if(yt.channel_name){
-document.getElementById("youtubeName").textContent=yt.channel_name;
-}
-
-if(yt.handle){
-document.getElementById("youtubeHandle").textContent=yt.handle;
-}
-
-const youtubeItems = [
-["Subscribers",fmt(yt.subscribers)],
-["Total Views",fmt(yt.total_views)],
-["Total Videos",fmt(yt.videos)]
-];
-
-document.getElementById("youtubeStats").innerHTML =
-youtubeItems.map(([label,value])=>renderYoutubeMetric(label,value)).join("");
-
-if(yt.channel_url){
-document.getElementById("youtubeLink").href=yt.channel_url;
-}
-
-/* Last updated */
-
-document.getElementById("updated").textContent =
-data.updated_at
-? "Last updated: "+new Date(data.updated_at).toLocaleString("en-IN",{
-dateStyle:"medium",
-timeStyle:"short",
-timeZone:"Asia/Kolkata"
-})
-: "Analytics data loaded.";
-
-}catch(error){
-
-document.getElementById("updated").textContent =
-"Analytics could not be loaded. Please check data/analytics.json.";
-
-console.error(error);
-
-}
-})();
-
-/* Gallery filters */
-
-const filterButtons=document.querySelectorAll(".filter-btn");
-const photoCards=document.querySelectorAll(".photo-card");
-
-filterButtons.forEach(btn=>{
-btn.addEventListener("click",()=>{
-filterButtons.forEach(b=>b.classList.toggle("active",b===btn));
-
-photoCards.forEach(card=>{
-card.style.display =
-(btn.dataset.filter==="all" ||
-card.dataset.category===btn.dataset.filter)
-? "inline-block"
-: "none";
-});
-});
+document.querySelectorAll(".photo-card img").forEach(img => {
+    img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add("open");
+    });
 });
 
-/* Lightbox */
-
-const lightbox=document.getElementById("lightbox");
-const lightboxImage=document.getElementById("lightboxImage");
-
-document.querySelectorAll(".photo-card img").forEach(img=>{
-img.addEventListener("click",()=>{
-lightboxImage.src=img.src;
-lightboxImage.alt=img.alt;
-lightbox.classList.add("open");
-});
-});
-
-function closeLightbox(){
-lightbox.classList.remove("open");
-lightboxImage.removeAttribute("src");
+function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightboxImage.src = "";
 }
 
-document.getElementById("lightboxClose")
-.addEventListener("click",closeLightbox);
+document.getElementById("lightboxClose").addEventListener(
+    "click", closeLightbox
+);
 
-lightbox.addEventListener("click",e=>{
-if(e.target===lightbox)closeLightbox();
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
 });
 
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeLightbox();
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
 });
+
+// Load portfolio analytics
+loadAnalytics();
 </script>
 
 </body>
