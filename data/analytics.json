@@ -2,17 +2,18 @@
     "instagram": {
         "username": "_debs_photography",
         "followers": 6278,
-        "media_count": 1464,
-        "reach": 2470,
-        "profile_views": 29,
-        "interactions": 965,
-        "engagement": 39.07
+        "profile_picture_url": "https://scontent-lga3-2.xx.fbcdn.net/v/t51.82787-15/572168638_18318992614300690_361569989729667394_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=fcKL3ncL95wQ7kNvwFICytt&_nc_oc=AdpLXwsF5ru7fYTsCfVkxWboqasXZtLYWyHXdbti3mdZmskigtUz9x9gbqSZQ1pQ9M4&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&edm=AJ-jyNUEAAAA&_nc_gid=pcPnCaqMvyrUcmEblsbL1w&oh=00_AQUr0vzulL5LXeEr76Y_kAqGYB2vmUooKU0U1VKkOq3PWA&oe=6B1713EC",
+        "reach": 124579,
+        "engagement": 20.57,
+        "analytics_period": "Last 30 days",
+        "analytics_start": "2026-11-04",
+        "analytics_end": "2026-12-03"
     },
     "facebook": {
         "id": "4725444494256531",
         "name": "Debendra Das",
         "followers": 7706,
-        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1798876382&hash=Afv_KlXkxePceOlRfeotnyL-",
+        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1798877929&hash=AfvRl6RxSJme5pA7Eh77yPuz",
         "profile_url": "https://www.facebook.com/profile.php?id=4725444494256531"
     },
     "youtube": {
@@ -21,9 +22,8 @@
         "handle": "@debs_photography",
         "subscribers": 1840,
         "total_views": 959597,
-        "videos": 928,
         "channel_url": "https://youtube.com/@debs_photography"
     },
-    "updated_at": "2026-12-03T07:53:03.124327+00:00",
+    "updated_at": "2026-12-03T08:18:49.471423+00:00",
     "status": "success"
 }
