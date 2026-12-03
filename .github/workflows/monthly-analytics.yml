@@ -22,10 +22,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Instagram Analytics Update
+      - name: Run Instagram, Facebook and YouTube Analytics Update
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           python scripts/update_analytics.py
 
@@ -33,9 +34,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/analytics.json
+
           git diff --cached --quiet || (
             git commit -m "Update creator analytics"
             git push
           )
-
