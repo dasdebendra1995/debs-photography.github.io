@@ -1,17 +1,13 @@
 {
-  "updated_at": null,
-  "reporting_period": "Waiting for first successful API sync",
-  "metrics": {
-    "instagram": null,
-    "instagram_reach": null,
-    "instagram_views": null,
-    "facebook": null,
-    "facebook_reach": null,
-    "youtube": null,
-    "youtube_views": null,
-    "youtube_monthly_views": null
-  },
-  "notes": [
-    "No account credentials are included in this starter package."
-  ]
+    "instagram": {
+        "username": "_debs_photography",
+        "followers": 6279,
+        "media_count": 1464,
+        "reach": 2341,
+        "profile_views": 28,
+        "interactions": 943,
+        "engagement": 40.28
+    },
+    "updated_at": "2026-12-03T06:31:57.609349+00:00",
+    "status": "success"
 }
