@@ -23,40 +23,57 @@ def api_get(endpoint, params=None):
     try:
         with urlopen(request, timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
+
     except HTTPError as error:
-        # Avoid printing the URL because it contains the access token.
         message = error.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Meta API error ({error.code}): {message}")
+        raise RuntimeError(
+            f"Meta API error ({error.code}): {message}"
+        )
+
     except URLError as error:
         raise RuntimeError(f"Network error: {error.reason}")
 
 
-def get_insight_value(response):
+def get_insight_value(response, metric_name):
     for item in response.get("data", []):
-        if "total_value" in item:
-            return item["total_value"].get("value")
+        if item.get("name") == metric_name:
 
-        values = item.get("values", [])
-        if values:
-            return values[-1].get("value")
+            if "total_value" in item:
+                return item["total_value"].get("value")
+
+            values = item.get("values", [])
+
+            if values:
+                return values[-1].get("value")
 
     return None
 
 
 def main():
-    if not ACCESS_TOKEN or not INSTAGRAM_USER_ID:
-        raise RuntimeError("Required GitHub secrets are missing.")
 
+    if not ACCESS_TOKEN or not INSTAGRAM_USER_ID:
+        raise RuntimeError(
+            "Required GitHub secrets are missing."
+        )
+
+    # Instagram account details
     account = api_get(
         INSTAGRAM_USER_ID,
-        {"fields": "id,username,followers_count,media_count"}
+        {
+            "fields": "id,username,followers_count,media_count"
+        }
     )
 
+    # Instagram reach
     reach_data = api_get(
         f"{INSTAGRAM_USER_ID}/insights",
-        {"metric": "reach", "period": "day"}
+        {
+            "metric": "reach",
+            "period": "day"
+        }
     )
 
+    # Instagram profile views and interactions
     interaction_data = api_get(
         f"{INSTAGRAM_USER_ID}/insights",
         {
@@ -66,14 +83,27 @@ def main():
         }
     )
 
-    reach = get_insight_value(reach_data)
-    profile_views = get_insight_value(interaction_data)
-    interactions = get_insight_value(interaction_data)
+    reach = get_insight_value(
+        reach_data, "reach"
+    )
 
+    profile_views = get_insight_value(
+        interaction_data, "profile_views"
+    )
+
+    interactions = get_insight_value(
+        interaction_data, "total_interactions"
+    )
+
+    # Engagement calculation
     engagement = None
-    if reach and interactions is not None:
-        engagement = round((interactions / reach) * 100, 2)
 
+    if reach and interactions is not None:
+        engagement = round(
+            (interactions / reach) * 100, 2
+        )
+
+    # Final analytics data
     data = {
         "instagram": {
             "username": account.get("username"),
@@ -84,7 +114,9 @@ def main():
             "interactions": interactions,
             "engagement": engagement
         },
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(
+            timezone.utc
+        ).isoformat(),
         "status": "success"
     }
 
@@ -97,8 +129,10 @@ def main():
 
 
 if __name__ == "__main__":
+
     try:
         main()
+
     except Exception as error:
         print(f"Analytics update failed: {error}")
         raise
