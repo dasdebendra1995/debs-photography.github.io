@@ -103,6 +103,28 @@ def main():
             (interactions / reach) * 100, 2
         )
 
+    # Facebook personal profile details
+    facebook = api_get(
+        "me",
+        {
+            "fields": "id,name,picture"
+        }
+    )
+
+    facebook_data = {
+        "id": facebook.get("id"),
+        "name": facebook.get("name"),
+        "picture_url": (
+            facebook.get("picture", {})
+            .get("data", {})
+            .get("url")
+        ),
+        "profile_url": (
+            f"https://www.facebook.com/profile.php?id={facebook.get('id')}"
+            if facebook.get("id") else None
+        )
+    }
+
     # Final analytics data
     data = {
         "instagram": {
@@ -114,9 +136,13 @@ def main():
             "interactions": interactions,
             "engagement": engagement
         },
+
+        "facebook": facebook_data,
+
         "updated_at": datetime.now(
             timezone.utc
         ).isoformat(),
+
         "status": "success"
     }
 
@@ -125,7 +151,7 @@ def main():
     with open("data/analytics.json", "w") as file:
         json.dump(data, file, indent=4)
 
-    print("Instagram analytics updated successfully.")
+    print("Instagram and Facebook data updated successfully.")
 
 
 if __name__ == "__main__":
