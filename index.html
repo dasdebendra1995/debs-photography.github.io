@@ -15,7 +15,7 @@
 --sage:#e7efe8;
 --gold:#c89b52;
 --paper:#faf9f5;
---muted:#64736b
+--muted:#64736b;
 }
 
 *{box-sizing:border-box}
@@ -24,10 +24,11 @@ body{
 margin:0;
 background:var(--paper);
 color:var(--ink);
-font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif
+font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;
 }
 
 a{color:inherit}
+
 .wrap{max-width:1080px;margin:auto;padding:0 24px}
 
 nav{
@@ -35,7 +36,7 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 padding:22px 0;
-font-size:14px
+font-size:14px;
 }
 
 .brand{font-weight:800;letter-spacing:.12em}
@@ -49,7 +50,7 @@ border-radius:26px;
 padding:clamp(36px,7vw,82px);
 margin:22px 0 60px;
 position:relative;
-overflow:hidden
+overflow:hidden;
 }
 
 .hero:after{
@@ -61,7 +62,7 @@ border:1px solid #ffffff30;
 border-radius:50%;
 right:-100px;
 top:-100px;
-box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08
+box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08;
 }
 
 .kicker{
@@ -69,14 +70,14 @@ color:#e8c98f;
 text-transform:uppercase;
 letter-spacing:.2em;
 font-size:12px;
-font-weight:700
+font-weight:700;
 }
 
 h1{
 font-size:clamp(42px,8vw,78px);
 line-height:.98;
 letter-spacing:-.05em;
-margin:18px 0
+margin:18px 0;
 }
 
 .hero p{max-width:650px;color:#e1e9e2;font-size:18px}
@@ -89,7 +90,7 @@ text-decoration:none;
 font-weight:750;
 padding:12px 20px;
 border-radius:99px;
-margin-top:15px
+margin-top:15px;
 }
 
 section{padding:10px 0 54px}
@@ -99,14 +100,14 @@ color:var(--gold);
 font-weight:800;
 letter-spacing:.16em;
 text-transform:uppercase;
-font-size:12px
+font-size:12px;
 }
 
 h2{
 font-size:clamp(28px,4vw,42px);
 line-height:1.1;
 letter-spacing:-.035em;
-margin:8px 0 18px
+margin:8px 0 18px;
 }
 
 .intro{max-width:760px;color:#45564d;font-size:18px}
@@ -115,21 +116,21 @@ margin:8px 0 18px
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:12px;
-margin-top:28px
+margin-top:28px;
 }
 
 .stat,.card{
 background:white;
 border:1px solid #e0e7df;
 border-radius:18px;
-padding:22px
+padding:22px;
 }
 
 .stat strong{
 display:block;
 font-size:30px;
 color:var(--green);
-line-height:1.2
+line-height:1.2;
 }
 
 .stat span{font-size:13px;color:var(--muted)}
@@ -149,7 +150,7 @@ align-items:end;
 padding:15px;
 color:white;
 font-weight:800;
-letter-spacing:.08em
+letter-spacing:.08em;
 }
 
 .visual.v2{background:linear-gradient(135deg,#7c6042,#d1b98c)}
@@ -167,12 +168,12 @@ color:var(--green);
 padding:9px 16px;
 border-radius:99px;
 font:600 13px system-ui;
-cursor:pointer
+cursor:pointer;
 }
 
 .filter-btn.active,.filter-btn:hover{
 background:var(--green);
-color:white
+color:white;
 }
 
 .photo-grid{columns:3 240px;column-gap:14px}
@@ -187,12 +188,12 @@ border-radius:16px;
 overflow:hidden;
 break-inside:avoid;
 cursor:zoom-in;
-transition:transform .2s,box-shadow .2s
+transition:transform .2s,box-shadow .2s;
 }
 
 .photo-card:hover{
 transform:translateY(-3px);
-box-shadow:0 12px 28px #17251f18
+box-shadow:0 12px 28px #17251f18;
 }
 
 .photo-card img{
@@ -200,7 +201,7 @@ display:block;
 width:100%;
 height:auto;
 max-height:440px;
-object-fit:cover
+object-fit:cover;
 }
 
 .photo-caption{padding:12px 14px}
@@ -215,7 +216,7 @@ display:none;
 align-items:center;
 justify-content:center;
 padding:24px;
-z-index:10
+z-index:10;
 }
 
 .lightbox.open{display:flex}
@@ -224,7 +225,7 @@ z-index:10
 max-width:min(100%,1100px);
 max-height:85vh;
 object-fit:contain;
-border-radius:10px
+border-radius:10px;
 }
 
 .lightbox button{
@@ -237,7 +238,7 @@ border-radius:50%;
 width:42px;
 height:42px;
 font-size:25px;
-cursor:pointer
+cursor:pointer;
 }
 
 .gallery-intro{max-width:760px;color:#45564d;font-size:17px}
@@ -246,7 +247,7 @@ cursor:pointer
 .service h3{margin:0 0 8px;font-size:17px}
 .service p{margin:0;color:#52645a;font-size:14px}
 
-/* Facebook profile card */
+/* Facebook Profile Card */
 
 .social-profile{
 display:flex;
@@ -256,29 +257,59 @@ background:white;
 border:1px solid #e0e7df;
 border-radius:18px;
 padding:22px;
-margin-top:20px
+margin-top:20px;
 }
 
 .social-profile img{
 width:76px;
 height:76px;
+flex-shrink:0;
 border-radius:50%;
 object-fit:cover;
 border:3px solid var(--sage);
-background:var(--sage)
+background:var(--sage);
 }
 
-.social-profile h3{margin:0;color:var(--green)}
-.social-profile p{margin:3px 0;color:var(--muted);font-size:13px}
+.social-info{
+flex:1;
+min-width:0;
+}
 
-.social-profile a{
+.social-info h3{margin:0;color:var(--green)}
+
+.social-info p{
+margin:3px 0;
+color:var(--muted);
+font-size:13px;
+}
+
+.social-info a{
 color:var(--green);
 font-weight:700;
 font-size:13px;
-text-decoration:none
+text-decoration:none;
 }
 
-.social-profile a:hover{text-decoration:underline}
+.social-info a:hover{text-decoration:underline}
+
+.follower-count{
+text-align:center;
+padding-left:20px;
+border-left:1px solid #e0e7df;
+min-width:105px;
+}
+
+.follower-count strong{
+display:block;
+color:var(--green);
+font-size:27px;
+line-height:1.2;
+}
+
+.follower-count span{
+color:var(--muted);
+font-size:12px;
+}
 
 .social-heading{font-size:22px;margin:30px 0 10px}
 
@@ -287,7 +318,7 @@ background:var(--green);
 color:white;
 border-radius:24px;
 padding:clamp(28px,5vw,52px);
-margin:8px 0 48px
+margin:8px 0 48px;
 }
 
 .contact p{color:#e1e9e2;max-width:650px}
@@ -297,7 +328,7 @@ footer{
 padding:20px 0 34px;
 color:var(--muted);
 font-size:13px;
-border-top:1px solid #e0e7df
+border-top:1px solid #e0e7df;
 }
 
 @media(max-width:700px){
@@ -308,8 +339,15 @@ border-top:1px solid #e0e7df
 .photo-card img{max-height:320px}
 .hero{margin-top:8px}
 .wrap{padding:0 17px}
-.social-profile{padding:16px}
-.social-profile img{width:62px;height:62px}
+}
+
+@media(max-width:450px){
+.social-profile{gap:10px;padding:13px}
+.social-profile img{width:54px;height:54px}
+.follower-count{min-width:78px;padding-left:10px}
+.follower-count strong{font-size:21px}
+.social-info h3{font-size:15px}
+.social-info p,.social-info a{font-size:11px}
 }
 </style>
 </head>
@@ -346,9 +384,9 @@ I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. 
 <h2 style="font-size:25px;margin-top:32px">Audience & monthly performance</h2>
 
 <div class="stats" id="stats">
-<div class="stat"><strong>Loading...</strong><span>Instagram</span></div>
-<div class="stat"><strong>7,706</strong><span>Facebook Profile Followers</span></div>
-<div class="stat"><strong>—</strong><span>YouTube Analytics</span></div>
+<div class="stat"><strong>Loading...</strong><span>Instagram Followers</span></div>
+<div class="stat"><strong>Loading...</strong><span>Instagram Reach</span></div>
+<div class="stat"><strong>Loading...</strong><span>Instagram Profile Views</span></div>
 </div>
 
 <div class="note" id="updated">Loading analytics...</div>
@@ -356,22 +394,30 @@ I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. 
 <h2 class="social-heading">Find me on Facebook</h2>
 
 <div class="social-profile" id="facebookProfile">
+
 <img
 id="facebookPicture"
 src="https://placehold.co/100x100?text=Profile"
 alt="Facebook profile picture"
 loading="lazy"
-onerror="this.onerror=null;this.src='https://placehold.co/100x100?text=Debendra';"
 >
 
-<div>
+<div class="social-info">
 <h3 id="facebookName">Debendra Das</h3>
-<p>Facebook Personal Profile · Professional Mode</p>
-<a id="facebookLink"
+<p>Facebook · Professional Mode</p>
+<a
+id="facebookLink"
 href="https://www.facebook.com/"
 target="_blank"
-rel="noopener">View Facebook Profile ↗</a>
+rel="noopener"
+>View Facebook Profile ↗</a>
 </div>
+
+<div class="follower-count">
+<strong id="facebookFollowers">7,706</strong>
+<span>Followers</span>
+</div>
+
 </div>
 
 </section>
@@ -381,6 +427,7 @@ rel="noopener">View Facebook Profile ↗</a>
 <h2>Content pillars</h2>
 
 <div class="grid">
+
 <div class="card">
 <div class="visual">TRAVEL & EXPLORATION</div>
 <h3>Travel & weekend escapes</h3>
@@ -404,6 +451,7 @@ rel="noopener">View Facebook Profile ↗</a>
 <h3>Photography & cinematic reels</h3>
 <p>Visual-first storytelling, short-form videos and photography-led social content.</p>
 </div>
+
 </div>
 </section>
 
@@ -538,6 +586,7 @@ A collection of moments captured across journeys, mountains, waterfalls, Bengal�
 <h2>Collaboration opportunities</h2>
 
 <div class="services">
+
 <div class="service">
 <h3>Destination features</h3>
 <p>Reels and travel stories introducing places, attractions and experiences.</p>
@@ -567,10 +616,12 @@ A collection of moments captured across journeys, mountains, waterfalls, Bengal�
 <h3>Social campaigns</h3>
 <p>Stories, posts and collaborative publishing shaped around campaign goals.</p>
 </div>
+
 </div>
 </section>
 
 <section id="collaborate" class="contact">
+
 <div class="eyebrow">Let’s create something memorable</div>
 <h2>Have a destination or brand story to tell?</h2>
 
@@ -590,6 +641,7 @@ I’d love to explore a collaboration with tourism teams, hotels, resorts, trave
 </p>
 
 <a class="btn" href="https://www.instagram.com/_debs_photography/" target="_blank" rel="noopener">Send a collaboration DM ↗</a>
+
 </section>
 
 <footer>
@@ -614,6 +666,8 @@ return `
 </div>`;
 }
 
+/* Load analytics */
+
 (async()=>{
 try{
 
@@ -629,7 +683,7 @@ const data = await response.json();
 const ig = data.instagram || {};
 const fb = data.facebook || {};
 
-/* Instagram analytics */
+/* Instagram metrics only */
 
 const items = [
 ["Instagram Followers",fmt(ig.followers)],
@@ -637,19 +691,27 @@ const items = [
 ["Instagram Profile Views",fmt(ig.profile_views)],
 ["Instagram Interactions",fmt(ig.interactions)],
 ["Instagram Engagement",ig.engagement == null ? "—" : ig.engagement + "%"],
-["Instagram Posts",fmt(ig.media_count)],
-
-/* Facebook Professional Mode followers */
-["Facebook Profile Followers",fmt(fb.followers ?? 7706)]
+["Instagram Posts",fmt(ig.media_count)]
 ];
 
 document.getElementById("stats").innerHTML =
 items.map(([label,value])=>renderMetric(label,value)).join("");
 
-/* Facebook profile information */
+/* Facebook followers on right side */
+
+const followerCount =
+fb.followers !== null && fb.followers !== undefined
+? fmt(fb.followers)
+: "7,706";
+
+document.getElementById("facebookFollowers").textContent =
+followerCount;
+
+/* Facebook profile details */
 
 if(fb.name){
 document.getElementById("facebookName").textContent=fb.name;
+document.getElementById("contactFacebookLink").textContent=fb.name;
 }
 
 if(fb.picture_url){
@@ -659,10 +721,6 @@ document.getElementById("facebookPicture").src=fb.picture_url;
 if(fb.profile_url){
 document.getElementById("facebookLink").href=fb.profile_url;
 document.getElementById("contactFacebookLink").href=fb.profile_url;
-}
-
-if(fb.name){
-document.getElementById("contactFacebookLink").textContent=fb.name;
 }
 
 document.getElementById("updated").textContent =
@@ -676,8 +734,8 @@ timeZone:"Asia/Kolkata"
 
 }catch(error){
 
-document.getElementById("updated").textContent=
-"Analytics could not be loaded. Facebook follower count is shown using the saved value.";
+document.getElementById("updated").textContent =
+"Instagram analytics could not be loaded. Facebook follower count is shown using the saved value.";
 
 console.error(error);
 
@@ -694,7 +752,7 @@ btn.addEventListener("click",()=>{
 filterButtons.forEach(b=>b.classList.toggle("active",b===btn));
 
 photoCards.forEach(card=>{
-card.style.display=
+card.style.display =
 (btn.dataset.filter==="all" ||
 card.dataset.category===btn.dataset.filter)
 ? "inline-block"
