@@ -1,13 +1,29 @@
 {
     "instagram": {
         "username": "_debs_photography",
-        "followers": 6279,
+        "followers": 6278,
         "media_count": 1464,
-        "reach": 2341,
-        "profile_views": 28,
-        "interactions": 943,
-        "engagement": 40.28
+        "reach": 2470,
+        "profile_views": 29,
+        "interactions": 965,
+        "engagement": 39.07
     },
-    "updated_at": "2026-12-03T06:31:57.609349+00:00",
+    "facebook": {
+        "id": "4725444494256531",
+        "name": "Debendra Das",
+        "followers": 7706,
+        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1798876382&hash=Afv_KlXkxePceOlRfeotnyL-",
+        "profile_url": "https://www.facebook.com/profile.php?id=4725444494256531"
+    },
+    "youtube": {
+        "channel_id": "UCHEWIvyiUAwMyPQPFyiM4QQ",
+        "channel_name": "Debendra Das ",
+        "handle": "@debs_photography",
+        "subscribers": 1840,
+        "total_views": 959597,
+        "videos": 928,
+        "channel_url": "https://youtube.com/@debs_photography"
+    },
+    "updated_at": "2026-12-03T07:53:03.124327+00:00",
     "status": "success"
 }
