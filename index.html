@@ -136,25 +136,41 @@ line-height:1.2;
 .note{font-size:12px;color:var(--muted);margin-top:12px}
 
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+/* Image-based Content Pillars */
+
+.visual{
+height:180px;
+border-radius:13px;
+margin-bottom:16px;
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:end;
+padding:16px;
+color:white;
+font-weight:800;
+letter-spacing:.06em;
+text-shadow:0 2px 8px #000;
+overflow:hidden;
+transition:background-size .3s ease,transform .3s ease;
+}
+
 .card h3{margin:0 0 6px;color:var(--green)}
 .card p{margin:0;color:var(--muted)}
 
-.visual{
-height:145px;
-border-radius:13px;
-margin-bottom:16px;
-background:linear-gradient(135deg,#244b3b,#91a78e);
-display:flex;
-align-items:end;
-padding:15px;
-color:white;
-font-weight:800;
-letter-spacing:.08em;
+.pillar-card{
+overflow:hidden;
 }
 
-.visual.v2{background:linear-gradient(135deg,#7c6042,#d1b98c)}
-.visual.v3{background:linear-gradient(135deg,#633b43,#d18c76)}
-.visual.v4{background:linear-gradient(135deg,#334c62,#a6b7bd)}
+.pillar-card .visual{
+position:relative;
+isolation:isolate;
+}
+
+.pillar-card:hover .visual{
+transform:scale(1.015);
+}
 
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 
@@ -467,21 +483,12 @@ I’m Debendra, a travel enthusiast, photographer and creator from West Bengal. 
 <h2 style="font-size:25px;margin-top:32px">Instagram Profile & Analytics</h2>
 
 <div class="social-profile" id="instagramProfile">
-<img
-id="instagramPicture"
-src=""
-alt="Instagram profile picture"
-loading="lazy"
->
+<img id="instagramPicture" src="" alt="Instagram profile picture" loading="lazy">
 
 <div class="social-info">
 <h3 id="instagramName">@_debs_photography</h3>
 <p>Instagram · Creator Account</p>
-<a
-href="https://www.instagram.com/_debs_photography/"
-target="_blank"
-rel="noopener"
->View Instagram Profile ↗</a>
+<a href="https://www.instagram.com/_debs_photography/" target="_blank" rel="noopener">View Instagram Profile ↗</a>
 </div>
 
 <div class="follower-count">
@@ -509,22 +516,12 @@ rel="noopener"
 <h2 class="social-heading">Facebook Profile</h2>
 
 <div class="social-profile" id="facebookProfile">
-<img
-id="facebookPicture"
-src="assets/photos/facebook-profile.jpg"
-alt="Debendra Das Facebook profile picture"
-loading="lazy"
->
+<img id="facebookPicture" src="assets/photos/facebook-profile.jpg" alt="Debendra Das Facebook profile picture" loading="lazy">
 
 <div class="social-info">
 <h3 id="facebookName">Debendra Das</h3>
 <p>Facebook · Professional Mode</p>
-<a
-id="facebookLink"
-href="https://www.facebook.com/"
-target="_blank"
-rel="noopener"
->View Facebook Profile ↗</a>
+<a id="facebookLink" href="https://www.facebook.com/" target="_blank" rel="noopener">View Facebook Profile ↗</a>
 </div>
 
 <div class="follower-count">
@@ -536,7 +533,6 @@ rel="noopener"
 <h2 class="social-heading">YouTube Channel Analytics</h2>
 
 <div class="youtube-card">
-
 <div class="youtube-header">
 <div class="youtube-icon">▶</div>
 <div>
@@ -556,17 +552,12 @@ rel="noopener"
 </div>
 </div>
 
-<a
-class="youtube-link"
-id="youtubeLink"
-href="https://youtube.com/@debs_photography"
-target="_blank"
-rel="noopener"
->Visit YouTube Channel ↗</a>
-
+<a class="youtube-link" id="youtubeLink" href="https://youtube.com/@debs_photography" target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
 </div>
 
 </section>
+
+<!-- CONTENT PILLARS: IMAGE-BASED DESIGN -->
 
 <section id="content">
 <div class="eyebrow">What I create</div>
@@ -574,26 +565,34 @@ rel="noopener"
 
 <div class="grid">
 
-<div class="card">
-<div class="visual">TRAVEL & EXPLORATION</div>
+<div class="card pillar-card">
+<div class="visual" style="background-image:linear-gradient(0deg,#000b,#0001),url('assets/photos/content-travel.jpg')">
+TRAVEL & EXPLORATION
+</div>
 <h3>Travel & weekend escapes</h3>
 <p>Destination discoveries, practical routes, budget-friendly itineraries and local experiences.</p>
 </div>
 
-<div class="card">
-<div class="visual v2">TEMPLES & HERITAGE</div>
+<div class="card pillar-card">
+<div class="visual" style="background-image:linear-gradient(0deg,#000b,#0001),url('assets/photos/content-temples.jpg')">
+TEMPLES & HERITAGE
+</div>
 <h3>Temples & heritage</h3>
 <p>Architecture, historic places, local stories and the culture behind meaningful destinations.</p>
 </div>
 
-<div class="card">
-<div class="visual v3">FESTIVALS & CULTURE</div>
+<div class="card pillar-card">
+<div class="visual" style="background-image:linear-gradient(0deg,#000b,#0001),url('assets/photos/content-festivals.jpg')">
+FESTIVALS & CULTURE
+</div>
 <h3>Festivals & culture</h3>
 <p>Bengali festivals, traditions, celebrations and the people who make every place special.</p>
 </div>
 
-<div class="card">
-<div class="visual v4">PHOTOGRAPHY & REELS</div>
+<div class="card pillar-card">
+<div class="visual" style="background-image:linear-gradient(0deg,#000b,#0001),url('assets/photos/content-photography.jpg')">
+PHOTOGRAPHY & REELS
+</div>
 <h3>Photography & cinematic reels</h3>
 <p>Visual-first storytelling, short-form videos and photography-led social content.</p>
 </div>
@@ -811,7 +810,7 @@ const formatPercent = value => {
 
 async function loadAnalytics() {
     try {
-        const response = await fetch("data/analytics.json? t=" + Date.now());
+        const response = await fetch("data/analytics.json?t=" + Date.now());
         if (!response.ok) {
             throw new Error("Could not load analytics.json");
         }
