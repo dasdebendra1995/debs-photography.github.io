@@ -1,7 +1,7 @@
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
@@ -15,7 +15,7 @@ YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY")
 
 
 def api_get(endpoint, params=None):
-    params = params or {}
+    params = dict(params or {})
     params["access_token"] = ACCESS_TOKEN
 
     url = f"{BASE_URL}/{endpoint}?{urlencode(params)}"
@@ -32,7 +32,7 @@ def api_get(endpoint, params=None):
 
 
 def youtube_get(endpoint, params=None):
-    params = params or {}
+    params = dict(params or {})
     params["key"] = YOUTUBE_API_KEY
 
     url = (
@@ -52,59 +52,89 @@ def youtube_get(endpoint, params=None):
         raise RuntimeError(f"YouTube network error: {error.reason}")
 
 
-def get_insight_value(response, metric_name):
+def get_total_value(response, metric_name):
     for item in response.get("data", []):
         if item.get("name") == metric_name:
-            if "total_value" in item:
-                return item["total_value"].get("value")
+            total = item.get("total_value")
+            if total is not None:
+                return total.get("value")
 
-            values = item.get("values", [])
-            if values:
-                return values[-1].get("value")
+            raise RuntimeError(
+                f"Meta did not return an aggregated value for {metric_name}."
+            )
 
-    return None
+    raise RuntimeError(
+        f"Meta did not return the requested metric: {metric_name}"
+    )
 
 
 def main():
-
     if not ACCESS_TOKEN or not INSTAGRAM_USER_ID:
         raise RuntimeError("Instagram GitHub secrets are missing.")
 
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY GitHub secret is missing.")
 
-    # Instagram account
+    # Last 30 days (UTC)
+    today = datetime.now(timezone.utc).date()
+    start_date = today - timedelta(days=29)
+
+    since = int(
+        datetime.combine(
+            start_date,
+            datetime.min.time(),
+            tzinfo=timezone.utc
+        ).timestamp()
+    )
+
+    until = int(
+        datetime.combine(
+            today + timedelta(days=1),
+            datetime.min.time(),
+            tzinfo=timezone.utc
+        ).timestamp()
+    )
+
+    # Instagram account details and profile picture
     account = api_get(
         INSTAGRAM_USER_ID,
-        {"fields": "id,username,followers_count,media_count"}
-    )
-
-    reach_data = api_get(
-        f"{INSTAGRAM_USER_ID}/insights",
-        {"metric": "reach", "period": "day"}
-    )
-
-    interaction_data = api_get(
-        f"{INSTAGRAM_USER_ID}/insights",
         {
-            "metric": "profile_views,total_interactions",
-            "metric_type": "total_value",
-            "period": "day"
+            "fields": (
+                "id,username,followers_count,profile_picture_url"
+            )
         }
     )
 
-    reach = get_insight_value(reach_data, "reach")
-    profile_views = get_insight_value(
-        interaction_data, "profile_views"
+    # Last 30 days: Reach and interactions for engagement calculation
+    insights = api_get(
+        f"{INSTAGRAM_USER_ID}/insights",
+        {
+            "metric": "reach,total_interactions",
+            "period": "day",
+            "metric_type": "total_value",
+            "since": since,
+            "until": until
+        }
     )
-    interactions = get_insight_value(
-        interaction_data, "total_interactions"
-    )
+
+    reach = get_total_value(insights, "reach")
+    interactions = get_total_value(insights, "total_interactions")
 
     engagement = None
 
-    if reach and interactions is not None:
+    if reach is not None and reach > 0 and interactions is not None:
         engagement = round((interactions / reach) * 100, 2)
+
+    instagram_data = {
+        "username": account.get("username"),
+        "followers": account.get("followers_count"),
+        "profile_picture_url": account.get("profile_picture_url"),
+        "reach": reach,
+        "engagement": engagement,
+        "analytics_period": "Last 30 days",
+        "analytics_start": start_date.isoformat(),
+        "analytics_end": today.isoformat()
+    }
 
     # Facebook profile
     facebook = api_get("me", {"fields": "id,name,picture"})
@@ -149,20 +179,11 @@ def main():
         "handle": "@debs_photography",
         "subscribers": int(statistics.get("subscriberCount", 0)),
         "total_views": int(statistics.get("viewCount", 0)),
-        "videos": int(statistics.get("videoCount", 0)),
         "channel_url": "https://youtube.com/@debs_photography"
     }
 
     data = {
-        "instagram": {
-            "username": account.get("username"),
-            "followers": account.get("followers_count"),
-            "media_count": account.get("media_count"),
-            "reach": reach,
-            "profile_views": profile_views,
-            "interactions": interactions,
-            "engagement": engagement
-        },
+        "instagram": instagram_data,
         "facebook": facebook_data,
         "youtube": youtube_data,
         "updated_at": datetime.now(timezone.utc).isoformat(),
@@ -174,7 +195,10 @@ def main():
     with open("data/analytics.json", "w") as file:
         json.dump(data, file, indent=4)
 
-    print("Instagram, Facebook and YouTube data updated successfully.")
+    print(
+        "Instagram 30-day, Facebook and YouTube analytics "
+        "updated successfully."
+    )
 
 
 if __name__ == "__main__":
