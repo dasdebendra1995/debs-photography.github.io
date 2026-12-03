@@ -109,19 +109,21 @@ def main():
         {
             "fields": "id,name,picture"
         }
-    )
+  )
 
     facebook_data = {
-        "id": facebook.get("id"),
-        "name": facebook.get("name"),
-        "picture_url": (
-            facebook.get("picture", {})
-            .get("data", {})
-            .get("url")
-        ),
-        "profile_url": (
-            f"https://www.facebook.com/profile.php?id={facebook.get('id')}"
-            if facebook.get("id") else None
+    "id": facebook.get("id"),
+    "name": facebook.get("name"),
+    "followers": 7706,
+    "picture_url": (
+        facebook.get("picture", {})
+        .get("data", {})
+        .get("url")
+    ),
+    "profile_url": (
+        f"https://www.facebook.com/profile.php?id={facebook.get('id')}"
+        if facebook.get("id") else None
+        
         )
     }
 
