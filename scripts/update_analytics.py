@@ -132,7 +132,7 @@ def main():
     facebook_data = {
         "id": facebook.get("id"),
         "name": facebook.get("name"),
-        "followers": 7706,
+        "followers": 7710,
         "picture_url": (
             facebook.get("picture", {})
             .get("data", {})
