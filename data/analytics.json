@@ -1,19 +1,19 @@
 {
     "instagram": {
         "username": "_debs_photography",
-        "followers": 6278,
-        "profile_picture_url": "https://scontent-lga3-2.xx.fbcdn.net/v/t51.82787-15/572168638_18318992614300690_361569989729667394_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=fcKL3ncL95wQ7kNvwFICytt&_nc_oc=AdpLXwsF5ru7fYTsCfVkxWboqasXZtLYWyHXdbti3mdZmskigtUz9x9gbqSZQ1pQ9M4&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&edm=AJ-jyNUEAAAA&_nc_gid=pcPnCaqMvyrUcmEblsbL1w&oh=00_AQUr0vzulL5LXeEr76Y_kAqGYB2vmUooKU0U1VKkOq3PWA&oe=6B1713EC",
-        "reach": 124579,
-        "engagement": 20.57,
+        "followers": 6275,
+        "profile_picture_url": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/572168638_18318992614300690_361569989729667394_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=JrZitiu7NPgQ7kNvwGEcnfF&_nc_oc=AdpC2wEgcNQD1sJ3Fk6SyG2V24Cfo7Az02nqu0VWRRkvdLmh7jLOL8q6sSNOM1XVLEs&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AJ-jyNUEAAAA&_nc_gid=3MkSbtkmvqf4qXOfRpXjwQ&oh=00_AQXUgQMBKRfYTJ2eEN2KH1A3o7eaWZsulno-q8rUz1czmQ&oe=6B182D2C",
+        "reach": 124868,
+        "engagement": 20.43,
         "analytics_period": "Last 30 days",
-        "analytics_start": "2026-11-04",
-        "analytics_end": "2026-12-03"
+        "analytics_start": "2026-11-05",
+        "analytics_end": "2026-12-04"
     },
     "facebook": {
         "id": "4725444494256531",
         "name": "Debendra Das",
-        "followers": 7706,
-        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1798877929&hash=AfvRl6RxSJme5pA7Eh77yPuz",
+        "followers": 7710,
+        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1798954032&hash=Afuw4Oq90n3BYTIYL2WnDf9i",
         "profile_url": "https://www.facebook.com/profile.php?id=4725444494256531"
     },
     "youtube": {
@@ -21,9 +21,9 @@
         "channel_name": "Debendra Das ",
         "handle": "@debs_photography",
         "subscribers": 1840,
-        "total_views": 959597,
+        "total_views": 961681,
         "channel_url": "https://youtube.com/@debs_photography"
     },
-    "updated_at": "2026-12-03T08:18:49.471423+00:00",
+    "updated_at": "2026-12-04T05:27:12.730252+00:00",
     "status": "success"
 }
