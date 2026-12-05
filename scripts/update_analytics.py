@@ -100,7 +100,7 @@ def main():
     insights = api_get(
         f"{INSTAGRAM_USER_ID}/insights",
         {
-            "metric": "reach,total_interactions",
+            "metric": "reach,views,total_interactions",
             "period": "day",
             "metric_type": "total_value",
             "since": since,
@@ -109,6 +109,7 @@ def main():
     )
 
     reach = get_total_value(insights, "reach")
+    views = get_total_value(insights, "views")
     interactions = get_total_value(insights, "total_interactions")
 
     engagement = None
@@ -120,6 +121,7 @@ def main():
         "followers": account.get("followers_count"),
         "profile_picture_url": account.get("profile_picture_url"),
         "reach": reach,
+        "views": views,
         "engagement": engagement,
         "analytics_period": "Last 30 days",
         "analytics_start": start_date.isoformat(),
