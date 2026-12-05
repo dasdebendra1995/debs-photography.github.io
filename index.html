@@ -809,9 +809,19 @@ Audience figures are refreshed automatically when analytics are updated.
 </div>
 
 <script>
+// Compact number formatting: 1,250 -> 1.3K, 125,000 -> 125K
+
 const formatNumber = value => {
     if (value === null || value === undefined || value === "") return "—";
-    return Number(value).toLocaleString("en-IN");
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return "—";
+
+    return new Intl.NumberFormat("en", {
+        notation: "compact",
+        maximumFractionDigits: 1
+    }).format(number);
 };
 
 const formatPercent = value => {
