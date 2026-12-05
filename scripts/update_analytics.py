@@ -51,6 +51,7 @@ def get_total_value(response, metric_name):
     for item in response.get("data", []):
         if item.get("name") == metric_name:
             total = item.get("total_value")
+
             if total is not None:
                 return total.get("value")
 
@@ -74,7 +75,9 @@ def main():
 
     since = int(
         datetime.combine(
-            start_date, datetime.min.time(), tzinfo=timezone.utc
+            start_date,
+            datetime.min.time(),
+            tzinfo=timezone.utc
         ).timestamp()
     )
 
@@ -86,7 +89,7 @@ def main():
         ).timestamp()
     )
 
-    # Instagram account
+    # Instagram account details
     account = api_get(
         INSTAGRAM_USER_ID,
         {
@@ -96,7 +99,7 @@ def main():
         }
     )
 
-    # Last 30 days: reach and interactions
+    # Instagram insights: Views, Reach and Interactions
     insights = api_get(
         f"{INSTAGRAM_USER_ID}/insights",
         {
@@ -108,20 +111,22 @@ def main():
         }
     )
 
-    reach = get_total_value(insights, "reach")
     views = get_total_value(insights, "views")
+    reach = get_total_value(insights, "reach")
     interactions = get_total_value(insights, "total_interactions")
 
+    # Engagement Rate
     engagement = None
-    if reach and interactions is not None:
+
+    if reach is not None and reach > 0 and interactions is not None:
         engagement = round((interactions / reach) * 100, 2)
 
     instagram_data = {
         "username": account.get("username"),
         "followers": account.get("followers_count"),
         "profile_picture_url": account.get("profile_picture_url"),
-        "reach": reach,
         "views": views,
+        "reach": reach,
         "engagement": engagement,
         "analytics_period": "Last 30 days",
         "analytics_start": start_date.isoformat(),
@@ -156,6 +161,7 @@ def main():
     )
 
     youtube_items = youtube_response.get("items", [])
+
     if not youtube_items:
         raise RuntimeError("YouTube channel not found.")
 
@@ -171,6 +177,7 @@ def main():
         "channel_url": "https://youtube.com/@debs_photography"
     }
 
+    # Final analytics data
     data = {
         "instagram": instagram_data,
         "facebook": facebook_data,
@@ -181,10 +188,11 @@ def main():
 
     os.makedirs("data", exist_ok=True)
 
-    with open("data/analytics.json", "w") as file:
-        json.dump(data, file, indent=4)
+    with open("data/analytics.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4, ensure_ascii=False)
 
-    print("30-day Instagram, Facebook and YouTube analytics updated.")
+    print("30-day Instagram Views, Reach and Engagement updated.")
+    print("Facebook and YouTube analytics updated.")
 
 
 if __name__ == "__main__":
