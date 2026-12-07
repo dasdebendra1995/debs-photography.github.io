@@ -1,20 +1,20 @@
 {
     "instagram": {
         "username": "_debs_photography",
-        "followers": 6279,
-        "profile_picture_url": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.82787-15/572168638_18318992614300690_361569989729667394_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=JrZitiu7NPgQ7kNvwEYBcIE&_nc_oc=Adr8f80BopkxLDS_I6huR7YbhZUhF-LBTpyGDK5xLGUhDjq1GL1igGfyPrkyKQBCvyk&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AJ-jyNUEAAAA&_nc_gid=3mtvEYqO2xLQJ5nIkn-rmQ&oh=00_AQWlDIpoVMWTzcFZza72o0AkY4WgUFDacGMjL_e69f50QQ&oe=6B19B6EC",
-        "views": 215811,
-        "reach": 125444,
-        "engagement": 20.49,
+        "followers": 6272,
+        "profile_picture_url": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.82787-15/572168638_18318992614300690_361569989729667394_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=82wMIkW2BsQQ7kNvwHGpjpg&_nc_oc=AdptsU7wgaxcoHGnOsSDroYupD1YpPddDcv_I_SNQ15D-ym9knnSLEqUL5qjV8YEi48&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AJ-jyNUEAAAA&_nc_gid=K2Ap1XOKZhJyPI-1lMlCAw&oh=00_AQVDw-F6n-wUxwbNiiimSUBUSixI9umGcAkpSTvHd5O0hw&oe=6B1C21AC",
+        "views": 202060,
+        "reach": 120601,
+        "engagement": 20.19,
         "analytics_period": "Last 30 days",
-        "analytics_start": "2026-11-06",
-        "analytics_end": "2026-12-05"
+        "analytics_start": "2026-11-08",
+        "analytics_end": "2026-12-07"
     },
     "facebook": {
         "id": "4725444494256531",
         "name": "Debendra Das",
         "followers": 7710,
-        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1799059449&hash=Afuif11-I6ORSiDUHFIOetuc",
+        "picture_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=4725444494256531&height=50&width=50&ext=1799219280&hash=Afs3yygqEh6utaAT7rsW_hR7",
         "profile_url": "https://www.facebook.com/profile.php?id=4725444494256531"
     },
     "youtube": {
@@ -22,9 +22,9 @@
         "channel_name": "Debendra Das ",
         "handle": "@debs_photography",
         "subscribers": 1840,
-        "total_views": 962177,
+        "total_views": 963927,
         "channel_url": "https://youtube.com/@debs_photography"
     },
-    "updated_at": "2026-12-05T10:44:09.917101+00:00",
+    "updated_at": "2026-12-07T07:08:00.897308+00:00",
     "status": "success"
 }
